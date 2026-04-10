@@ -1,0 +1,80 @@
+﻿@model MovieSphere.Models.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="auth-page">
+    <div class="auth-shell">
+        <div class="auth-left">
+            <div class="auth-brand">
+                <div class="auth-logo">
+                    <i class="fa-solid fa-film"></i>
+                </div>
+                <div>
+                    <h1>MovieSphere</h1>
+                    <p>Your ultimate movie database</p>
+                </div>
+            </div>
+            <h2 class="auth-heading">Welcome back to <span>MovieSphere</span></h2>
+            <p class="auth-description">Sign in to access your favorite movies, reviews, and personalized recommendations.</p>
+            <div class="auth-feature-grid">
+                <div class="auth-feature-card">
+                    <h5>Movie Library</h5>
+                    <p>Browse hundreds of movies with rich details.</p>
+                </div>
+                <div class="auth-feature-card">
+                    <h5>User Reviews</h5>
+                    <p>Read and write reviews, rate movies.</p>
+                </div>
+                <div class="auth-feature-card">
+                    <h5>Favorites</h5>
+                    <p>Save your must-watch list.</p>
+                </div>
+            </div>
+        </div>
+        <div class="auth-right">
+            <div class="auth-form-card">
+                <div class="auth-form-inner">
+                    <div class="auth-mini-heading">Sign In</div>
+                    <h2 class="auth-form-title">Login to MovieSphere</h2>
+                    <form asp-action="Login" method="post" novalidate>
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="auth-validation-summary mb-3"></div>
+                        <div class="mb-3">
+                            <label asp-for="Email" class="auth-label">Email</label>
+                            <div class="auth-input-wrap">
+                                <span class="auth-input-icon"><i class="fa-regular fa-envelope"></i></span>
+                                <input asp-for="Email" class="form-control auth-input" placeholder="your@email.com" autocomplete="username" />
+                            </div>
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Password" class="auth-label">Password</label>
+                            <div class="auth-input-wrap">
+                                <span class="auth-input-icon"><i class="fa-solid fa-lock"></i></span>
+                                <input asp-for="Password" class="form-control auth-input" placeholder="••••••••" autocomplete="current-password" />
+                            </div>
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+                        <div class="auth-form-row">
+                            <div class="form-check">
+                                <input asp-for="RememberMe" class="form-check-input" />
+                                <label asp-for="RememberMe" class="form-check-label auth-check-label"></label>
+                            </div>
+                            <a asp-action="ForgotPassword" class="auth-link">Forgot password?</a>
+                        </div>
+                        <button type="submit" class="btn auth-btn-primary w-100 mt-3">Login</button>
+                        <a asp-controller="Home" asp-action="Index" class="btn auth-btn-secondary w-100 mt-3">Continue as Guest</a>
+                    </form>
+                    <div class="auth-bottom-text mt-4">
+                        Don't have an account? <a asp-action="Register" class="auth-link fw-semibold">Create one</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

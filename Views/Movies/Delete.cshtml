@@ -1,0 +1,26 @@
+﻿@model MovieSphere.Models.Movie
+@{
+    ViewData["Title"] = "Delete Movie";
+}
+
+<div class="glass-panel p-4">
+    <h2 class="text-danger">Delete Movie</h2>
+    <hr />
+    <p>Are you sure you want to delete <strong>@Model.Title</strong>?</p>
+    <dl class="row">
+        <dt class="col-sm-3">Director</dt>
+        <dd class="col-sm-9">@Model.Director</dd>
+        <dt class="col-sm-3">Release Year</dt>
+        <dd class="col-sm-9">@Model.ReleaseDate.Year</dd>
+        <dt class="col-sm-3">Genre</dt>
+        <dd class="col-sm-9">@Model.Genre</dd>
+        <dt class="col-sm-3">Rating</dt>
+        <dd class="col-sm-9">@Model.Rating</dd>
+    </dl>
+    <form asp-action="Delete" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

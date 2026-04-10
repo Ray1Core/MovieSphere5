@@ -1,0 +1,79 @@
+﻿@model MovieSphere.Models.ViewModels.RegisterViewModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="auth-page">
+    <div class="auth-shell">
+        <div class="auth-left">
+            <div class="auth-brand">
+                <div class="auth-logo">
+                    <i class="fa-solid fa-film"></i>
+                </div>
+                <div>
+                    <h1>MovieSphere</h1>
+                    <p>Join the community</p>
+                </div>
+            </div>
+            <h2 class="auth-heading">Start your <span>cinematic journey</span> today</h2>
+            <p class="auth-description">Create a free account to rate movies, write reviews, and build your watchlist.</p>
+            <div class="auth-feature-grid">
+                <div class="auth-feature-card"><h5>Personalized</h5><p>Get recommendations based on your taste.</p></div>
+                <div class="auth-feature-card"><h5>Social</h5><p>Follow friends and see what they watch.</p></div>
+                <div class="auth-feature-card"><h5>Lists</h5><p>Organize movies into custom lists.</p></div>
+            </div>
+        </div>
+        <div class="auth-right">
+            <div class="auth-form-card">
+                <div class="auth-form-inner">
+                    <div class="auth-mini-heading">Get started</div>
+                    <h2 class="auth-form-title">Create Account</h2>
+                    <form asp-action="Register" method="post" novalidate>
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="auth-validation-summary mb-3"></div>
+                        <div class="mb-3">
+                            <label asp-for="FullName" class="auth-label">Full Name</label>
+                            <div class="auth-input-wrap">
+                                <span class="auth-input-icon"><i class="fa-regular fa-user"></i></span>
+                                <input asp-for="FullName" class="form-control auth-input" placeholder="John Doe" autocomplete="name" />
+                            </div>
+                            <span asp-validation-for="FullName" class="text-danger small"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Email" class="auth-label">Email</label>
+                            <div class="auth-input-wrap">
+                                <span class="auth-input-icon"><i class="fa-regular fa-envelope"></i></span>
+                                <input asp-for="Email" class="form-control auth-input" placeholder="your@email.com" autocomplete="username" />
+                            </div>
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Password" class="auth-label">Password</label>
+                            <div class="auth-input-wrap">
+                                <span class="auth-input-icon"><i class="fa-solid fa-lock"></i></span>
+                                <input asp-for="Password" class="form-control auth-input" placeholder="••••••••" autocomplete="new-password" />
+                            </div>
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="ConfirmPassword" class="auth-label">Confirm Password</label>
+                            <div class="auth-input-wrap">
+                                <span class="auth-input-icon"><i class="fa-solid fa-check"></i></span>
+                                <input asp-for="ConfirmPassword" class="form-control auth-input" placeholder="••••••••" autocomplete="new-password" />
+                            </div>
+                            <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                        </div>
+                        <button type="submit" class="btn auth-btn-primary w-100 mt-3">Register</button>
+                    </form>
+                    <div class="auth-bottom-text mt-4">
+                        Already have an account? <a asp-action="Login" class="auth-link fw-semibold">Sign in</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

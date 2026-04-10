@@ -1,0 +1,163 @@
+﻿@model IEnumerable<MovieSphere.Models.Movie>
+@{
+    ViewData["Title"] = "Movies";
+    int currentPage = ViewBag.CurrentPage ?? 1;
+    int totalPages = ViewBag.TotalPages ?? 1;
+    string? search = ViewBag.Search;
+    string? sort = ViewBag.Sort;
+}
+
+<div class="glass-panel p-4 mb-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <h2 class="section-title">Movie Library</h2>
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-action="Create" class="btn btn-success">+ Add Movie</a>
+        }
+    </div>
+
+    <!-- Simple Search Form -->
+    <form method="get" asp-action="Index" class="row g-3 mt-3">
+        <div class="col-md-5">
+            <input type="text" name="search" value="@search" class="form-control glass-input" placeholder="Search by title, director, genre..." />
+        </div>
+        <div class="col-md-3">
+            <select name="sort" class="form-select glass-input">
+                <option value="">Sort by Title (A-Z)</option>
+                <option value="title_desc" selected="@(sort == "title_desc")">Title (Z-A)</option>
+                <option value="rating" selected="@(sort == "rating")">Rating (Low to High)</option>
+                <option value="rating_desc" selected="@(sort == "rating_desc")">Rating (High to Low)</option>
+                <option value="year" selected="@(sort == "year")">Year (Oldest)</option>
+                <option value="year_desc" selected="@(sort == "year_desc")">Year (Newest)</option>
+            </select>
+        </div>
+        <div class="col-md-4 d-flex gap-2">
+            <button type="submit" class="btn btn-success">Search</button>
+            <a asp-action="Index" class="btn btn-outline-light">Reset</a>
+        </div>
+    </form>
+
+    <!-- ========== ADVANCED FILTERS ========== -->
+    <div class="glass-panel p-3 mt-3">
+        <h6>Advanced Filters</h6>
+        <form method="get" asp-action="Index" class="row g-2">
+            <input type="hidden" name="search" value="@ViewBag.Search" />
+            <input type="hidden" name="sort" value="@ViewBag.Sort" />
+
+            <div class="col-md-3">
+                <label class="form-label small">Genre</label>
+                <select name="genre" class="form-select glass-input">
+                    <option value="">All</option>
+                    @foreach (var g in ViewBag.Genres as List<string> ?? new List<string>())
+                    {
+                        <option value="@g" selected="@(ViewBag.Genre == g)">@g</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label small">Year From</label>
+                <input type="number" name="yearFrom" class="form-control glass-input" value="@ViewBag.YearFrom" placeholder="e.g., 2000" />
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label small">Year To</label>
+                <input type="number" name="yearTo" class="form-control glass-input" value="@ViewBag.YearTo" placeholder="e.g., 2024" />
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label small">Min Rating (0-10)</label>
+                <input type="number" step="0.1" name="minRating" class="form-control glass-input"
+                       value="@(ViewBag.MinRating?.ToString(System.Globalization.CultureInfo.InvariantCulture))"
+                       placeholder="e.g., 8.5" />
+            </div>
+
+            <div class="col-12 text-end">
+                <button type="submit" class="btn btn-primary btn-sm">Apply Filters</button>
+                <a asp-action="Index" class="btn btn-secondary btn-sm">Reset</a>
+            </div>
+        </form>
+    </div>
+    <!-- ========== END ADVANCED FILTERS ========== -->
+</div>
+
+<!-- ========== MOVIE CARDS ========== -->
+<div class="row g-4">
+    @if (Model.Any())
+    {
+        foreach (var movie in Model)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="card futuristic-card h-100">
+                    @if (!string.IsNullOrEmpty(movie.ImagePath))
+                    {
+                        <img src="@movie.ImagePath" class="card-img-top" alt="@movie.Title" style="height: 280px; object-fit: cover;">
+                    }
+                    else
+                    {
+                        <div class="card-img-top bg-dark d-flex align-items-center justify-content-center" style="height: 280px;">
+                            <i class="fa-solid fa-film fa-3x text-muted"></i>
+                        </div>
+                    }
+                    <div class="card-body">
+                        <h5 class="card-title">@movie.Title</h5>
+                        <p class="card-text"><strong>Director:</strong> @movie.Director</p>
+                        <p class="card-text"><strong>Genre:</strong> @movie.Genre</p>
+                        <p class="card-text"><strong>Rating:</strong> ⭐ @movie.Rating.ToString("F1")</p>
+                        <p class="card-text">@(movie.Description?.Length > 100 ? movie.Description.Substring(0, 100) + "..." : movie.Description)</p>
+                        <div class="d-flex gap-2 flex-wrap">
+                            <a asp-action="Details" asp-route-id="@movie.Id" class="btn btn-movie-view btn-sm">Details</a>
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <a asp-action="Edit" asp-route-id="@movie.Id" class="btn btn-movie-edit btn-sm">Edit</a>
+                                <a asp-action="Delete" asp-route-id="@movie.Id" class="btn btn-movie-delete btn-sm">Delete</a>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="col-12 text-center text-white-50">
+            <h4>No movies found.</h4>
+        </div>
+    }
+</div>
+<!-- ========== END MOVIE CARDS ========== -->
+<!-- Pagination -->
+@if (totalPages > 1)
+{
+    <nav class="mt-4">
+        <ul class="pagination justify-content-center">
+            <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-route-page="@(currentPage - 1)"
+                       asp-route-search="@search" asp-route-sort="@sort"
+                       asp-route-genre="@ViewBag.Genre" asp-route-yearFrom="@ViewBag.YearFrom"
+                       asp-route-yearTo="@ViewBag.YearTo" asp-route-minRating="@ViewBag.MinRating">
+                    Previous
+                </a>
+            </li>
+            @for (int i = 1; i <= totalPages; i++)
+            {
+                <li class="page-item @(i == currentPage ? "active" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-page="@i"
+                           asp-route-search="@search" asp-route-sort="@sort"
+                           asp-route-genre="@ViewBag.Genre" asp-route-yearFrom="@ViewBag.YearFrom"
+                           asp-route-yearTo="@ViewBag.YearTo" asp-route-minRating="@ViewBag.MinRating">
+                        @i
+                    </a>
+                </li>
+            }
+            <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-route-page="@(currentPage + 1)"
+                       asp-route-search="@search" asp-route-sort="@sort"
+                       asp-route-genre="@ViewBag.Genre" asp-route-yearFrom="@ViewBag.YearFrom"
+                       asp-route-yearTo="@ViewBag.YearTo" asp-route-minRating="@ViewBag.MinRating">
+                    Next
+                </a>
+            </li>
+        </ul>
+    </nav>
+}

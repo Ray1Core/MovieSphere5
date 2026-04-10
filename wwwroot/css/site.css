@@ -1,0 +1,46 @@
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .movie-card img, .article-card img {
+        height: 180px !important;
+    }
+
+    .navbar-nav {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .container {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .glass-panel {
+        padding: 1rem !important;
+    }
+
+    .auth-shell {
+        grid-template-columns: 1fr !important;
+    }
+
+    .auth-left {
+        display: none;
+    }
+
+    .futuristic-card .card-body {
+        padding: 1rem !important;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-section {
+        padding: 2rem 1rem;
+    }
+
+    .row {
+        --bs-gutter-x: 0.75rem;
+    }
+}

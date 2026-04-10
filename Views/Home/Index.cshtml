@@ -1,0 +1,135 @@
+﻿@using MovieSphere.Models
+@{
+    ViewData["Title"] = "Home";
+    var featuredMovies = ViewBag.FeaturedMovies as List<Movie> ?? new List<Movie>();
+    var latestArticles = ViewBag.LatestArticles as List<Article> ?? new List<Article>();
+}
+
+<style>
+    /* Hero section */
+    .hero-section {
+        background: linear-gradient(135deg, #0a0f1a, #111827);
+        padding: 4rem 2rem;
+        border-radius: 24px;
+        margin-bottom: 3rem;
+        text-align: center;
+    }
+    .hero-title {
+        font-size: 3rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #e50914, #ff6b6b);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .hero-subtitle {
+        font-size: 1.2rem;
+        color: #a0b3d9;
+        max-width: 600px;
+        margin: 1rem auto;
+    }
+    /* Movie card */
+    .movie-card {
+        background: rgba(20, 30, 55, 0.8);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 20px;
+        transition: transform 0.2s;
+        height: 100%;
+    }
+    .movie-card:hover {
+        transform: translateY(-5px);
+    }
+    .movie-card img {
+        border-top-left-radius: 20px;
+        border-top-right-radius: 20px;
+        height: 250px;
+        object-fit: cover;
+    }
+    .article-card {
+        background: rgba(20, 30, 55, 0.6);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 20px;
+        transition: transform 0.2s;
+        height: 100%;
+    }
+    .article-card:hover {
+        transform: translateY(-3px);
+    }
+    .section-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        border-left: 4px solid #e50914;
+        padding-left: 1rem;
+    }
+</style>
+
+<!-- Hero Section -->
+<div class="hero-section">
+    <h1 class="hero-title">Welcome to MovieSphere</h1>
+    <p class="hero-subtitle">Your ultimate movie database – discover, review, and share your love for cinema.</p>
+    <div class="d-flex justify-content-center gap-3">
+        <a asp-controller="Movies" asp-action="Index" class="btn btn-danger btn-lg">Browse Movies</a>
+        <a asp-controller="Articles" asp-action="Index" class="btn btn-outline-light btn-lg">Read Articles</a>
+    </div>
+</div>
+
+<!-- Featured Movies -->
+@if (featuredMovies.Any())
+{
+    <h2 class="section-title">🎬 Featured Movies</h2>
+    <div class="row g-4 mb-5">
+        @foreach (var movie in featuredMovies)
+        {
+            <div class="col-md-4 col-lg-2">
+                <div class="movie-card">
+                    @if (!string.IsNullOrEmpty(movie.ImagePath))
+                    {
+                        <img src="@movie.ImagePath" class="img-fluid w-100" alt="@movie.Title" />
+                    }
+                    else
+                    {
+                        <div class="bg-dark d-flex align-items-center justify-content-center" style="height: 250px;">
+                            <i class="fa-solid fa-film fa-3x text-muted"></i>
+                        </div>
+                    }
+                    <div class="p-3">
+                        <h6>@movie.Title</h6>
+                        <p class="small text-muted">@movie.Director</p>
+                        <span class="badge bg-warning text-dark">⭐ @movie.Rating.ToString("F1")</span>
+                        <a asp-controller="Movies" asp-action="Details" asp-route-id="@movie.Id" class="btn btn-sm btn-outline-danger mt-2 w-100">Details</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+<!-- Latest Articles -->
+@if (latestArticles.Any())
+{
+    <h2 class="section-title">📰 Latest Articles</h2>
+    <div class="row g-4">
+        @foreach (var article in latestArticles)
+        {
+            <div class="col-md-4">
+                <div class="article-card p-3">
+                    @if (!string.IsNullOrEmpty(article.ImagePath))
+                    {
+                        <img src="@article.ImagePath" class="img-fluid rounded mb-2" style="height: 160px; width: 100%; object-fit: cover;" />
+                    }
+                    else
+                    {
+                        <div class="bg-dark rounded d-flex align-items-center justify-content-center mb-2" style="height: 160px;">
+                            <i class="fa-solid fa-newspaper fa-2x text-muted"></i>
+                        </div>
+                    }
+                    <span class="badge bg-info">@article.ArticleType</span>
+                    <h5 class="mt-2">@article.Title</h5>
+                    <p class="small text-muted">@article.Author · @article.PublishedAt.ToLocalTime().ToString("MMM dd, yyyy")</p>
+                    <p>@(article.Content.Length > 100 ? article.Content.Substring(0, 100) + "..." : article.Content)</p>
+                    <a asp-controller="Articles" asp-action="Details" asp-route-id="@article.Id" class="btn btn-sm btn-danger">Read More</a>
+                </div>
+            </div>
+        }
+    </div>
+}

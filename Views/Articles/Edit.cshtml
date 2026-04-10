@@ -1,0 +1,61 @@
+﻿@model MovieSphere.Models.Article
+@{
+    ViewData["Title"] = "Edit Article";
+}
+
+<div class="glass-panel p-4">
+    <h2 class="section-title">Edit Article</h2>
+    <hr />
+    <form asp-action="Edit" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <!-- same fields as Create -->
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label"></label>
+            <input asp-for="Title" class="form-control glass-input" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ArticleType" class="form-label"></label>
+            <input asp-for="ArticleType" class="form-control glass-input" />
+            <span asp-validation-for="ArticleType" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Author" class="form-label"></label>
+            <input asp-for="Author" class="form-control glass-input" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Content" class="form-label"></label>
+            <textarea asp-for="Content" rows="10" class="form-control glass-input"></textarea>
+            <span asp-validation-for="Content" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">New Image (optional)</label>
+            <input type="file" name="imageFile" class="form-control glass-input" accept="image/*" />
+            @if (!string.IsNullOrEmpty(Model.ImagePath))
+            {
+                <div class="mt-2">
+                    <img src="@Model.ImagePath" style="height: 80px;" />
+                </div>
+            }
+        </div>
+
+        <div class="form-check mb-3">
+            <input asp-for="IsPublished" class="form-check-input" />
+            <label asp-for="IsPublished" class="form-check-label"></label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

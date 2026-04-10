@@ -1,0 +1,88 @@
+===========================================
+ MovieSphere – Admin Login & EF Core Commands
+===========================================
+
+🔐 ADMIN CREDENTIALS (seeded on first run)
+-------------------------------------------
+Email:    admin@moviesphere.com
+Password: Admin123!
+
+🔐 REGULAR USER (for testing)
+-------------------------------------------
+Email:    user@moviesphere.com
+Password: User123!
+
+
+===========================================
+ 📦 PACKAGE MANAGER CONSOLE COMMANDS
+===========================================
+
+Open: Tools → NuGet Package Manager → Package Manager Console
+
+Make sure the default project is set to 'MovieSphere'.
+
+1. ❌ REMOVE LAST MIGRATION (if needed)
+   Remove-Migration
+
+2. ➕ CREATE A NEW MIGRATION
+   Add-Migration InitialCreate   (or any name like AddRatings)
+
+3. 🗄️ UPDATE DATABASE (apply migration)
+   Update-Database
+
+4. 🔄 FORCE UPDATE (if you get errors)
+   Update-Database -Force
+
+5. 📋 LIST ALL MIGRATIONS
+   Get-Migration
+
+6. ⏪ ROLLBACK TO A SPECIFIC MIGRATION
+   Update-Database -Migration PreviousMigrationName
+
+
+===========================================
+ 🚀 TYPICAL WORKFLOW
+===========================================
+
+When you change a model (add/rename properties):
+1. Add-Migration DescriptionOfChanges
+2. Update-Database
+
+If you mess up and want to start over:
+1. Delete the Migrations folder
+2. Drop the database (in SSMS or use 'Drop-Database' in PMC)
+3. Add-Migration InitialCreate
+4. Update-Database
+
+
+===========================================
+ 🖼️ IMAGE UPLOAD SUPPORT
+===========================================
+
+Allowed image formats: JPG, JPEG, PNG, GIF, WEBP
+Upload folders are created automatically under wwwroot/uploads/
+- movies/
+- articles/
+- profiles/
+
+===========================================
+ 🔗 IMPORTANT URLS (when running locally)
+===========================================
+
+Home page:       https://localhost:xxxx/
+Movies:          https://localhost:xxxx/Movies
+Articles:        https://localhost:xxxx/Articles
+Dashboard:       https://localhost:xxxx/Dashboard
+Admin panel:     https://localhost:xxxx/Admin
+Activity Logs:   https://localhost:xxxx/ActivityLogs
+Profile:         https://localhost:xxxx/Profile
+Login:           https://localhost:xxxx/Account/Login
+
+===========================================
+ ⚠️ NOTE
+===========================================
+
+If you get a "Could not load assembly" error when running migrations,
+close Visual Studio, delete 'bin' and 'obj' folders, reopen, then retry.
+
+===========================================

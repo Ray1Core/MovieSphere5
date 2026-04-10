@@ -1,0 +1,78 @@
+﻿@model MovieSphere.Models.Movie
+@{
+    ViewData["Title"] = "Edit Movie";
+}
+
+<div class="glass-panel p-4">
+    <h2>Edit Movie</h2>
+    <hr />
+    <form asp-action="Edit" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="Title" class="form-label"></label>
+                <input asp-for="Title" class="form-control glass-input" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Director" class="form-label"></label>
+                <input asp-for="Director" class="form-control glass-input" />
+                <span asp-validation-for="Director" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="ReleaseDate" class="form-label"></label>
+                <input asp-for="ReleaseDate" type="date" class="form-control glass-input" />
+                <span asp-validation-for="ReleaseDate" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Country" class="form-label"></label>
+                <input asp-for="Country" class="form-control glass-input" />
+            </div>
+            <div class="col-md-4">
+                <label asp-for="DurationMinutes" class="form-label"></label>
+                <input asp-for="DurationMinutes" class="form-control glass-input" />
+                <span asp-validation-for="DurationMinutes" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Genre" class="form-label"></label>
+                <input asp-for="Genre" class="form-control glass-input" />
+                <span asp-validation-for="Genre" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Rating" class="form-label"></label>
+                <input asp-for="Rating" step="0.1" class="form-control glass-input" />
+                <span asp-validation-for="Rating" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" rows="4" class="form-control glass-input"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <label class="form-label">Change Poster (optional)</label>
+                <input type="file" name="imageFile" class="form-control glass-input" accept="image/*" />
+                @if (!string.IsNullOrEmpty(Model.ImagePath))
+                {
+                    <div class="mt-2">
+                        <img src="@Model.ImagePath" style="height: 80px;" />
+                    </div>
+                }
+            </div>
+            <div class="col-12 form-check">
+                <input asp-for="IsPublished" class="form-check-input" />
+                <label asp-for="IsPublished" class="form-check-label"></label>
+            </div>
+        </div>
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

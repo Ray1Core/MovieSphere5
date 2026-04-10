@@ -1,0 +1,47 @@
+﻿@model IEnumerable<MovieSphere.Models.Favorite>
+@{
+    ViewData["Title"] = "My Favorites";
+}
+
+<div class="glass-panel p-4 mb-4">
+    <h2 class="section-title">My Favorite Movies</h2>
+    <p class="text-muted">Movies you've saved for later.</p>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="glass-panel p-5 text-center">
+        <i class="fa-regular fa-heart fa-3x mb-3 text-muted"></i>
+        <h4>No favorites yet</h4>
+        <p>Browse movies and click the heart icon to add them here.</p>
+        <a asp-controller="Movies" asp-action="Index" class="btn btn-primary">Explore Movies</a>
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var fav in Model)
+        {
+            <div class="col-md-4 col-lg-3">
+                <div class="card futuristic-card h-100">
+                    @if (!string.IsNullOrEmpty(fav.Movie?.ImagePath))
+                    {
+                        <img src="@fav.Movie.ImagePath" class="card-img-top" alt="@fav.Movie.Title" style="height: 200px; object-fit: cover;">
+                    }
+                    else
+                    {
+                        <div class="card-img-top bg-dark d-flex align-items-center justify-content-center" style="height: 200px;">
+                            <i class="fa-solid fa-film fa-2x text-muted"></i>
+                        </div>
+                    }
+                    <div class="card-body">
+                        <h5 class="card-title">@fav.Movie?.Title</h5>
+                        <p class="card-text"><small>@fav.Movie?.Director</small></p>
+                        <p class="card-text"><strong>⭐ @fav.Movie?.Rating.ToString("F1")</strong></p>
+                        <a asp-controller="Movies" asp-action="Details" asp-route-id="@fav.MovieId" class="btn btn-movie-view btn-sm w-100">View Details</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

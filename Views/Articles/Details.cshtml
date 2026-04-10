@@ -1,0 +1,27 @@
+﻿@model MovieSphere.Models.Article
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="glass-panel p-4">
+    <div class="mb-3">
+        <span class="badge bg-info">@Model.ArticleType</span>
+        <span class="text-muted ms-2">By @Model.Author · @Model.PublishedAt.ToLocalTime().ToString("MMMM dd, yyyy")</span>
+    </div>
+    <h1 class="display-6">@Model.Title</h1>
+    @if (!string.IsNullOrEmpty(Model.ImagePath))
+    {
+        <img src="@Model.ImagePath" class="img-fluid rounded my-3" style="max-height: 400px; width: auto;" alt="@Model.Title" />
+    }
+    <div class="mt-4">
+        <p style="white-space: pre-line;">@Model.Content</p>
+    </div>
+    <div class="mt-4">
+        <a asp-action="Index" class="btn btn-secondary">← Back to Articles</a>
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Delete</a>
+        }
+    </div>
+</div>

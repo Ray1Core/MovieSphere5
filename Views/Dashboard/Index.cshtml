@@ -1,0 +1,40 @@
+﻿@model MovieSphere.Models.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="glass-panel p-4 mb-4">
+    <h2 class="section-title">Dashboard</h2>
+    <p>Welcome to your MovieSphere control panel.</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-3">
+        <div class="glass-panel p-3 text-center">
+            <i class="fa-solid fa-film fa-3x text-primary"></i>
+            <h3 class="mt-2">@Model.TotalMovies</h3>
+            <p class="text-muted">Movies</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="glass-panel p-3 text-center">
+            <i class="fa-solid fa-users fa-3x text-success"></i>
+            <h3 class="mt-2">@Model.TotalUsers</h3>
+            <p class="text-muted">Users</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="glass-panel p-3 text-center">
+            <i class="fa-solid fa-newspaper fa-3x text-warning"></i>
+            <h3 class="mt-2">@Model.TotalArticles</h3>
+            <p class="text-muted">Articles</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="glass-panel p-3 text-center">
+            <i class="fa-solid fa-comments fa-3x text-info"></i>
+            <h3 class="mt-2">@Model.TotalComments</h3>
+            <p class="text-muted">Comments</p>
+        </div>
+    </div>
+</div>

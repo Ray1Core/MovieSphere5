@@ -1,0 +1,23 @@
+﻿@{
+    ViewData["Title"] = "Access Denied";
+}
+<div class="auth-page">
+    <div class="auth-shell">
+        <div class="auth-left">
+            <div class="auth-brand">
+                <div class="auth-logo"><i class="fa-solid fa-film"></i></div>
+                <div><h1>MovieSphere</h1></div>
+            </div>
+            <h2 class="auth-heading">Access <span>Denied</span></h2>
+            <p class="auth-description">You do not have permission to view this page.</p>
+        </div>
+        <div class="auth-right">
+            <div class="auth-form-card text-center">
+                <i class="fa-solid fa-ban fa-3x text-danger mb-3"></i>
+                <h3>403 - Forbidden</h3>
+                <p>Please contact an administrator if you believe this is an error.</p>
+                <a asp-controller="Home" asp-action="Index" class="btn auth-btn-primary mt-3">Return Home</a>
+            </div>
+        </div>
+    </div>
+</div>
